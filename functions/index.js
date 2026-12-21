@@ -10,11 +10,12 @@ const db = getFirestore();
 const adminEmail = defineString('ADMIN_EMAIL', { description: 'Verified Firebase Auth email allowed to use the private project dashboard.' });
 const PROJECTS = 'projectInquiries';
 const STATUSES = ['New', 'In progress', 'Waiting on company', 'Complete'];
-const limits = { company:120, industry:120, contact:120, email:254, use_case:1800, organization_context:1000, brand_design:1200, industry_workflow:1200, audience:500, api_provider:500, api_requirements:1500, integration_context:500, systems:600, data_description:1200, data_access:100, data_sources:1200, storage_preference:100, data_retention:100, team_size:50, open_source:100, timeline:100, needs:1200, contact_consent:5 };
+const limits = { company:120, industry:120, contact:120, email:254, use_case:1800, organization_context:1000, brand_design:1200, industry_workflow:1200, audience:500, api_provider:500, api_requirements:1500, integration_context:500, systems:600, data_description:1200, data_access:100, data_sources:1200, storage_preference:100, data_retention:100, team_size:50, open_source:100, timeline:100, needs:1200, contact_consent:5, role:120, phone:50, website:300, card_intro:500, linkedin:300, social:300, card_style:100, brand_colors:220, design_notes:1000, card_features:100, card_format:100 };
 const fields = {
   'Company chatbot': ['company','industry','contact','email','use_case','organization_context','brand_design','team_size','systems','data_description','data_access','data_sources','storage_preference','data_retention','open_source','timeline','needs','contact_consent'],
   'Industry solution': ['company','industry','contact','email','use_case','organization_context','industry_workflow','audience','systems','data_description','data_access','data_sources','storage_preference','data_retention','open_source','timeline','needs'],
-  'API integration': ['contact','email','api_provider','api_requirements','integration_context','systems','storage_preference','data_retention','timeline','needs','contact_consent']
+  'API integration': ['contact','email','api_provider','api_requirements','integration_context','systems','storage_preference','data_retention','timeline','needs','contact_consent'],
+  'Digital visiting card': ['contact','role','company','email','phone','website','card_intro','linkedin','social','card_style','brand_colors','design_notes','card_features','card_format','audience','needs','timeline','contact_consent']
 };
 function requireAdmin(request) {
   const email = request.auth?.token?.email;
@@ -36,6 +37,8 @@ exports.submitProject = onCall({ enforceAppCheck: true }, async request => {
   if (input.contact_consent !== 'yes') throw new HttpsError('failed-precondition', 'Consent to the project-data notice is required.');
   if (type === 'API integration') {
     if (!input.api_requirements) throw new HttpsError('invalid-argument', 'Describe what you need from the API.');
+  } else if (type === 'Digital visiting card') {
+    if (!input.role) throw new HttpsError('invalid-argument', 'Provide the role or title for your card.');
   } else if (!input.company || !input.industry || !input.use_case) throw new HttpsError('invalid-argument', 'Provide the organization, industry, and chatbot use case.');
   const now = new Date().toISOString();
   const record = { ...input, project_type: type, status: 'New', created_at: now, updated_at: now };
