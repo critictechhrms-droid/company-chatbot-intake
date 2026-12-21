@@ -1,2 +1,17 @@
-# company-chatbot-intake
-Open-source intake portal for custom company chatbots and API integrations.
+# Company Chatbot Intake
+
+An open-source project intake portal for company chatbots designed around an organization, tailored industry solutions, and API integrations. The form asks only the questions relevant to the selected request.
+
+## Public preview
+
+The public interface is deployed to GitHub Pages. GitHub Pages is static hosting: it can display the site but cannot securely receive or store form submissions. The form is disabled until you configure the Firebase backend. Never collect real company data through an unconfigured form.
+
+GitHub Pages deployment runs automatically from `main` using `.github/workflows/pages.yml`. After the first workflow succeeds, the site is available at:
+
+`https://critictechhrms-droid.github.io/company-chatbot-intake/`
+
+## Secure form backend
+
+The Firebase package is included in this repository. It uses Firebase Cloud Functions, App Check, server-side validation, Firestore deny-by-default rules, and an authenticated owner dashboard. Follow [firebase/README.md](firebase/README.md) to configure Firebase before collecting submissions. This setup requires a Firebase project, public web app configuration, reCAPTCHA Enterprise site key, verified owner account, published privacy details and retention policy. Cloud Functions deployment requires the Blaze billing plan; review costs and approve billing in Firebase before deploying.
+
+No service account keys, owner credentials, or customer submissions belong in this public repository.
