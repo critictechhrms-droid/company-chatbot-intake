@@ -6,7 +6,7 @@ An open-source project intake portal for company chatbots designed around an org
 
 The public interface is deployed to GitHub Pages. GitHub Pages is static hosting: it can display the site but cannot securely receive or store form submissions. The form is disabled until you configure the Firebase backend. Never collect real company data through an unconfigured form.
 
-GitHub Pages deployment runs automatically from `main` using `.github/workflows/pages.yml`. After the first workflow succeeds, the site is available at:
+GitHub Pages must use **GitHub Actions** as its publishing source (`Settings → Pages → Source`). The workflow `.github/workflows/pages.yml` publishes the `public/` directory. If Pages is set to publish the repository root, GitHub renders this README instead of the site. Deployment runs automatically from `main`; after it succeeds, the site is available at:
 
 `https://critictechhrms-droid.github.io/company-chatbot-intake/`
 
